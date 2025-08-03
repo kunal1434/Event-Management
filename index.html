@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Main Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="navbar-brand">Event Management System</h1>
+            <div class="nav-links">
+                <button class="btn btn--secondary" onclick="showView('category-list')">Categories</button>
+                <button class="btn btn--secondary" onclick="showView('event-chart')">Analytics</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Alert Messages -->
+    <div id="alert-container" class="alert-container hidden"></div>
+
+    <!-- Category List View -->
+    <div id="category-list" class="view-section">
+        <div class="container">
+            <div class="page-header">
+                <h2>Categories</h2>
+                <div class="header-actions">
+                    <button class="btn btn--primary" onclick="showView('create-category')">Create Category</button>
+                    <button class="btn btn--outline" onclick="showView('event-chart')">View Event Chart</button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card__body">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Event Count</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="categories-table-body">
+                            <!-- Categories will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Category View -->
+    <div id="create-category" class="view-section hidden">
+        <div class="container">
+            <div class="page-header">
+                <h2>Create Category</h2>
+                <button class="btn btn--secondary" onclick="showView('category-list')">Back to Categories</button>
+            </div>
+            
+            <div class="card">
+                <div class="card__body">
+                    <form id="create-category-form" class="form">
+                        <div class="form-group">
+                            <label for="category-name" class="form-label">Category Name</label>
+                            <input type="text" id="category-name" name="name" class="form-control" placeholder="Enter category name" required>
+                        </div>
+                        <button type="submit" class="btn btn--primary">Create Category</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Events View -->
+    <div id="category-events" class="view-section hidden">
+        <div class="container">
+            <div class="page-header">
+                <h2 id="category-events-title">Category Events</h2>
+                <div class="header-actions">
+                    <button class="btn btn--primary" onclick="showView('create-event')">Add New Event</button>
+                    <button class="btn btn--secondary" onclick="showView('category-list')">Back to Categories</button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card__body">
+                    <div class="table-controls">
+                        <button class="btn btn--outline btn--sm" onclick="sortEventsByPriority()">Sort by Priority ▲</button>
+                    </div>
+                    <table class="data-table" id="events-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Start Date</th>
+                                <th>Time Left</th>
+                                <th>Priority</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="events-table-body">
+                            <!-- Events will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Event View -->
+    <div id="create-event" class="view-section hidden">
+        <div class="container">
+            <div class="page-header">
+                <h2>Add Event</h2>
+                <button class="btn btn--secondary" onclick="goBackToEvents()">Back to Events</button>
+            </div>
+            
+            <div class="card">
+                <div class="card__body">
+                    <form id="create-event-form" class="form">
+                        <div class="form-group">
+                            <label for="event-name" class="form-label">Event Name</label>
+                            <input type="text" id="event-name" name="name" class="form-control" placeholder="Enter event name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="event-category" class="form-label">Category</label>
+                            <select id="event-category" name="category" class="form-control" required>
+                                <option value="">Select category</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="event-start-date" class="form-label">Start Date</label>
+                            <input type="datetime-local" id="event-start-date" name="start_date" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="event-end-date" class="form-label">End Date</label>
+                            <input type="datetime-local" id="event-end-date" name="end_date" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="event-priority" class="form-label">Priority</label>
+                            <input type="number" id="event-priority" name="priority" class="form-control" min="1" max="10" value="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="event-description" class="form-label">Description</label>
+                            <textarea id="event-description" name="description" class="form-control" rows="3" placeholder="Enter event description"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="event-location" class="form-label">Location</label>
+                            <input type="text" id="event-location" name="location" class="form-control" placeholder="Enter event location">
+                        </div>
+                        <div class="form-group">
+                            <label for="event-organizer" class="form-label">Organizer</label>
+                            <input type="text" id="event-organizer" name="organizer" class="form-control" placeholder="Enter event organizer">
+                        </div>
+                        <button type="submit" class="btn btn--primary">Create Event</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Update Event View -->
+    <div id="update-event" class="view-section hidden">
+        <div class="container">
+            <div class="page-header">
+                <h2>Update Event</h2>
+                <button class="btn btn--secondary" onclick="goBackToEvents()">Back to Events</button>
+            </div>
+            
+            <div class="card">
+                <div class="card__body">
+                    <form id="update-event-form" class="form">
+                        <input type="hidden" id="update-event-id">
+                        <div class="form-group">
+                            <label for="update-event-name" class="form-label">Event Name</label>
+                            <input type="text" id="update-event-name" name="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="update-event-start-date" class="form-label">Start Date</label>
+                            <input type="datetime-local" id="update-event-start-date" name="start_date" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="update-event-end-date" class="form-label">End Date</label>
+                            <input type="datetime-local" id="update-event-end-date" name="end_date" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="update-event-priority" class="form-label">Priority</label>
+                            <input type="number" id="update-event-priority" name="priority" class="form-control" min="1" max="10" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="update-event-description" class="form-label">Description</label>
+                            <textarea id="update-event-description" name="description" class="form-control" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="update-event-location" class="form-label">Location</label>
+                            <input type="text" id="update-event-location" name="location" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="update-event-organizer" class="form-label">Organizer</label>
+                            <input type="text" id="update-event-organizer" name="organizer" class="form-control">
+                        </div>
+                        <button type="submit" class="btn btn--primary">Update Event</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Event Chart View -->
+    <div id="event-chart" class="view-section hidden">
+        <div class="container">
+            <div class="page-header">
+                <h2>Pending Events by Category</h2>
+                <button class="btn btn--secondary" onclick="showView('category-list')">Back to Categories</button>
+            </div>
+            
+            <div class="card">
+                <div class="card__body">
+                    <div class="chart-container" style="position: relative; height: 400px;">
+                        <canvas id="pending-events-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Event Details Modal -->
+    <div id="event-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-event-title">Event Details</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-event-details">
+                <!-- Event details will be populated here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn--secondary" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="delete-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Confirm Delete</h3>
+                <button class="modal-close" onclick="closeDeleteModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="delete-confirmation-text">Are you sure you want to delete this item?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn--secondary" onclick="closeDeleteModal()">Cancel</button>
+                <button class="btn btn--primary" id="confirm-delete-btn" onclick="confirmDelete()">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
